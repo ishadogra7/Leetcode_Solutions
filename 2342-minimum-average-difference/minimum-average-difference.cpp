@@ -7,6 +7,8 @@ public:
         long long average_left = 0;
         long long average_right ;
         vector<int>ans;
+        long long mini = LLONG_MAX;
+        int index = 0;
         
         long long sum = accumulate(nums.begin(), nums.end(), 0LL);
 
@@ -24,9 +26,12 @@ public:
 
            int diff = abs(average_right - average_left);
 
-            ans.push_back(diff);
+        if(diff < mini) {
+            mini = diff;
+            index = i;
+}
         }
-        int index = min_element(ans.begin(), ans.end()) - ans.begin();
+        
      return index;
     }
 };
