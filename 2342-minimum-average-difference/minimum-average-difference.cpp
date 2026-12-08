@@ -6,7 +6,7 @@ public:
         // int count_r = n - 1;
         long long average_left = 0;
         long long average_right ;
-        vector<int>ans;
+      
         long long mini = LLONG_MAX;
         int index = 0;
         
