@@ -1,22 +1,24 @@
 class Solution {
 public:
     long long maxProduct(vector<int>& nums) {
-        sort(nums.begin(), nums.end());
+        sort(nums.begin() , nums.end());
 
-        int n = nums.size();
+        int  n = nums.size();
 
-        long long x = 100000;
+        long long ans = 0;
 
-        long long p1 = 1LL * nums[0] * nums[1];
-        long long p2 = 1LL * nums[n - 1] * nums[n - 2];
-        long long p3 = 1LL * nums[0] * nums[n - 1];
+        long long a = 1LL * nums[n - 1] * nums[n - 2] * 100000;
 
-        long long a = x * p1;
-        long long b = x * p2;
-        long long c = -x * p1;
-        long long d = -x * p2;
-        long long e = -x * p3;
+        long long b = 1LL * nums[0] * nums[1] * (-100000);
 
-        return max({a, b, c, d, e});
+        long long c = 1LL * nums[ n-1] * nums[n -2] * (-100000);
+
+        long long d = 1LL * nums[0] * nums[1] * 100000;
+
+        long long e = 1LL * nums[0] * nums[n - 1] * (-100000);
+
+        ans = max({a , b , c , d , e});
+
+        return ans;
     }
 };
